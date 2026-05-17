@@ -1,0 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Cairo', 'Inter', sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-navy: #0B1F3A;
+  --color-navy-light: #132D52;
+  --color-navy-dark: #061324;
+  --color-gold: #C89B3C;
+  --color-gold-light: #F5D06F;
+  --color-gold-dark: #A07D2F;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #F8F9FA;
+  --foreground: #0B1F3A;
+  --card: #FFFFFF;
+  --card-foreground: #0B1F3A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1F3A;
+  --primary: #0B1F3A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0F1F3;
+  --secondary-foreground: #0B1F3A;
+  --muted: #F0F1F3;
+  --muted-foreground: #6B7280;
+  --accent: #C89B3C;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #C89B3C;
+  --chart-1: #0B1F3A;
+  --chart-2: #C89B3C;
+  --chart-3: #F5D06F;
+  --chart-4: #132D52;
+  --chart-5: #A07D2F;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0B1F3A;
+  --sidebar-primary: #0B1F3A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F0F1F3;
+  --sidebar-accent-foreground: #0B1F3A;
+  --sidebar-border: #E5E7EB;
+  --sidebar-ring: #C89B3C;
+}
+
+.dark {
+  --background: #0A1628;
+  --foreground: #F8F9FA;
+  --card: #0F2035;
+  --card-foreground: #F8F9FA;
+  --popover: #0F2035;
+  --popover-foreground: #F8F9FA;
+  --primary: #C89B3C;
+  --primary-foreground: #0B1F3A;
+  --secondary: #162A45;
+  --secondary-foreground: #F8F9FA;
+  --muted: #162A45;
+  --muted-foreground: #9CA3AF;
+  --accent: #F5D06F;
+  --accent-foreground: #0B1F3A;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #C89B3C;
+  --chart-1: #C89B3C;
+  --chart-2: #F5D06F;
+  --chart-3: #0B1F3A;
+  --chart-4: #132D52;
+  --chart-5: #A07D2F;
+  --sidebar: #0F2035;
+  --sidebar-foreground: #F8F9FA;
+  --sidebar-primary: #C89B3C;
+  --sidebar-primary-foreground: #0B1F3A;
+  --sidebar-accent: #162A45;
+  --sidebar-accent-foreground: #F8F9FA;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #C89B3C;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', 'Inter', sans-serif;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="ltr"] {
+  text-align: left;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C89B3C;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A07D2F;
+}
+
+/* Gold Gradient Button */
+.btn-gold {
+  background: linear-gradient(135deg, #C89B3C, #F5D06F);
+  color: #0B1F3A;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(200, 155, 60, 0.3);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(200, 155, 60, 0.5);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Navy Button */
+.btn-navy {
+  background: #0B1F3A;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(11, 31, 58, 0.3);
+}
+
+.btn-navy:hover {
+  background: #132D52;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(11, 31, 58, 0.5);
+}
+
+/* Card Hover Effect */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Gold Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C89B3C, #F5D06F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold Gradient Border */
+.border-gold-gradient {
+  border-image: linear-gradient(135deg, #C89B3C, #F5D06F) 1;
+}
+
+/* Shimmer Loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.dark .shimmer {
+  background: linear-gradient(90deg, #162A45 25%, #1a3352 50%, #162A45 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Glass Effect */
+.glass {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(15, 32, 53, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Infinite Marquee Animation - Premium Single Row */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes marquee-scroll-rtl {
+  0% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  animation: marquee-scroll 22s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-scroll-rtl;
+}
+
+/* Company Logo Card - Premium Minimal */
+.company-logo-card {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 120px;
+  margin: 0 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(200, 155, 60, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  gap: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 640px) {
+  .company-logo-card {
+    width: 160px;
+    height: 100px;
+    margin: 0 10px;
+    border-radius: 14px;
+    gap: 4px;
+  }
+  .company-logo-card .logo-image {
+    max-width: 96px;
+    max-height: 44px;
+  }
+  .company-logo-card .company-name {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+  .marquee-fade-edges::before,
+  .marquee-fade-edges::after {
+    width: 50px;
+  }
+}
+
+.company-logo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, transparent, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: background 0.4s ease;
+}
+
+.company-logo-card:hover {
+  transform: scale(1.05) translateY(-4px);
+  border-color: rgba(200, 155, 60, 0.4);
+  box-shadow:
+    0 0 20px rgba(200, 155, 60, 0.25),
+    0 0 40px rgba(200, 155, 60, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.company-logo-card:hover::before {
+  background: linear-gradient(135deg, #C89B3C, #F5D06F);
+}
+
+.company-logo-card .logo-image {
+  max-width: 130px;
+  max-height: 60px;
+  object-fit: contain;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(0.95) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.2));
+}
+
+.company-logo-card:hover .logo-image {
+  filter: brightness(1.1) drop-shadow(0 4px 12px rgba(200, 155, 60, 0.3));
+  transform: scale(1.06);
+}
+
+.company-logo-card .company-name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 6px 8px 8px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #F5D06F;
+  background: linear-gradient(to top, rgba(11, 31, 58, 0.95) 30%, rgba(11, 31, 58, 0.6) 70%, transparent);
+  transform: translateY(100%);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.5px;
+}
+
+.company-logo-card:hover .company-name {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Fade edges for marquee - Premium */
+.marquee-fade-edges {
+  position: relative;
+  overflow: hidden;
+}
+
+.marquee-fade-edges::before,
+.marquee-fade-edges::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.marquee-fade-edges::before {
+  left: 0;
+  background: linear-gradient(to right, #0B1F3A 15%, transparent);
+}
+
+.marquee-fade-edges::after {
+  right: 0;
+  background: linear-gradient(to left, #0B1F3A 15%, transparent);
+}

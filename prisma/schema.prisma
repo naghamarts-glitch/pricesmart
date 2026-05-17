@@ -1,0 +1,132 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("trader") // admin, supplier, trader
+  avatar    String?
+  phone     String?
+  company   String?
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders    Order[]
+}
+
+model Supplier {
+  id            String   @id @default(cuid())
+  name          String
+  nameAr        String
+  logo          String
+  description   String
+  descriptionAr String
+  rating        Float    @default(0)
+  deliveryTime  String   // e.g., "3-5"
+  location      String
+  locationAr    String
+  foundedYear   Int?
+  field         String?  // e.g., "textile"
+  fieldAr       String?
+  targetAudience String? // e.g., "youth, casual"
+  targetAudienceAr String?
+  phone         String?  // e.g., "02 38200140"
+  email         String?  // e.g., "info@company.com"
+  workingHours  String?  // e.g., "Opens Sunday at 7:00 AM"
+  workingHoursAr String? // e.g., "يفتح يوم الأحد الساعة 7:00 صباحًا"
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  products    Product[]
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  nameAr        String
+  description   String
+  descriptionAr String
+  material      String   // cotton, linen, silk, polyester, wool
+  materialAr    String
+  price         Float
+  minOrder      Int      @default(50)
+  image         String
+  images        String   // comma-separated additional images
+  supplierId    String
+  category      String
+  categoryAr    String
+  weight        String?  // e.g., "150 gsm"
+  width         String?  // e.g., "150 cm"
+  color         String?  // primary color (legacy)
+  colors        String   // comma-separated Arabic color names
+  sizes         String   // comma-separated sizes e.g. "S,M,L,XL,XXL"
+  targetGender  String   @default("men") // men, women, unisex
+  quality       String   @default("high") // high, medium, premium
+  qualityScore  Int      @default(7) // 1-10
+  priceScore    Int      @default(7) // 1-10
+  deliveryScore Int      @default(8) // 1-10
+  inStock       Boolean  @default(true)
+  currency      String   @default("EGP")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  supplier    Supplier @relation(fields: [supplierId], references: [id])
+  costs       Cost[]
+  orderItems  OrderItem[]
+}
+
+model Cost {
+  id              String   @id @default(cuid())
+  productId       String
+  materialCost    Float
+  productionCost  Float
+  transportCost   Float
+  profitMargin    Float    @default(0.15)
+  finalPrice      Float    // computed: material + production + transport + (material + production + transport) * profitMargin
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  product         Product  @relation(fields: [productId], references: [id])
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  userId          String
+  totalPrice      Float
+  status          String   @default("pending") // pending, processing, shipped, completed, cancelled
+  paymentMethod   String   @default("cash") // cash, visa, vodafone_cash, fawry, bank_transfer
+  paymentStatus   String   @default("pending") // pending, paid, failed, refunded
+  shippingAddress String?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id])
+  items       OrderItem[]
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  productId   String
+  quantity    Int
+  unitPrice   Float
+  totalPrice  Float
+  selectedColor String?
+  selectedSize  String?
+
+  order       Order    @relation(fields: [orderId], references: [id])
+  product     Product  @relation(fields: [productId], references: [id])
+}
